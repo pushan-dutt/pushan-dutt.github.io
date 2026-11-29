@@ -256,6 +256,72 @@
         .media-link:hover {
             text-decoration: underline;
         }
+
+        html { scroll-behavior: smooth; }
+        .section-header { scroll-margin-top: 150px; }
+        .section-bar {
+            position: sticky;
+            top: 84px;
+            z-index: 900;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.75rem 0;
+            margin-bottom: 2rem;
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .section-bar a {
+            font-size: 0.85rem;
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 0.3rem 0.8rem;
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            background: white;
+            transition: all 0.2s ease;
+        }
+        .section-bar a:hover {
+            color: white;
+            background: var(--color-highlight);
+            border-color: var(--color-highlight);
+        }
+        .media-row {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 1.25rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .row-meta {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--color-highlight);
+            padding-top: 0.15rem;
+        }
+        .row-title {
+            display: block;
+            font-weight: 600;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        a.row-title:hover { color: var(--color-highlight); text-decoration: underline; }
+        a.row-title::after { content: " \2192"; color: var(--color-highlight); }
+        .row-type {
+            display: block;
+            margin-top: 0.2rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+        }
+        .row-desc {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.5;
+        }
         footer {
             background: var(--color-primary);
             color: white;
@@ -267,6 +333,9 @@
             .substack-hero { grid-template-columns: 1fr; }
             .knowledge-grid { grid-template-columns: 1fr; }
             .page-title { font-size: 2.2rem; }
+            .media-row { grid-template-columns: 1fr; gap: 0.25rem; }
+            .section-bar { top: 70px; flex-wrap: nowrap; overflow-x: auto; }
+            .section-bar a { white-space: nowrap; }
         }
     </style>
 </head>
@@ -292,6 +361,16 @@
         <h1 class="page-title">Media & Practitioner Pieces</h1>
         <p class="page-subtitle">Commentary on economics, trade, and geopolitics</p>
 
+        <nav class="section-bar" aria-label="Media sections">
+            <a href="#substack">Substack</a>
+            <a href="#knowledge">INSEAD Knowledge</a>
+            <a href="#press">In the Press</a>
+            <a href="#tv">Television</a>
+            <a href="#radio">Radio</a>
+            <a href="#oped">Op-Eds</a>
+            <a href="#video">Video</a>
+        </nav>
+
         <div class="substack-hero">
             <div class="substack-content">
                 <h2>Pushan's Substack</h2>
@@ -306,7 +385,7 @@
             </div>
         </div>
 
-        <h2 class="section-header">Recent Substack Posts</h2>
+        <h2 class="section-header" id="substack">Recent Substack Posts</h2>
         <div class="knowledge-grid">
 
             <a href="https://pushandutt.substack.com/p/ai-science-fiction-and-the-perils" target="_blank" class="knowledge-card">
@@ -336,6 +415,10 @@
                 </div>
             </a>
 
+        </div>
+        <details class="media-archive">
+            <summary>Show 4 more posts</summary>
+        <div class="knowledge-grid">
             <a href="https://pushandutt.substack.com/p/how-to-ai" target="_blank" class="knowledge-card">
                 <img src="https://substackcdn.com/image/fetch/$s_!l0UT!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3fc40ed4-1c94-4200-b6e0-054ca776fdc8_1321x609.png" alt="How to AI?">
                 <div class="knowledge-card-content">
@@ -373,8 +456,10 @@
             </a>
 
         </div>
+        </details>
 
-        <h2 class="section-header">INSEAD Knowledge Articles</h2>
+
+        <h2 class="section-header" id="knowledge">INSEAD Knowledge Articles</h2>
         <div class="knowledge-grid">
 
             <a href="https://knowledge.insead.edu/economics-finance/asian-economic-model-breaking" target="_blank" class="knowledge-card">
@@ -401,6 +486,10 @@
                 </div>
             </a>
 
+        </div>
+        <details class="media-archive">
+            <summary>Show 5 more articles</summary>
+        <div class="knowledge-grid">
             <a href="https://knowledge.insead.edu/economics-finance/will-trump-unite-india-and-china" target="_blank" class="knowledge-card">
                 <img src="images/knowledge/trump-india-china.webp" alt="Will Trump Unite India and China">
                 <div class="knowledge-card-content">
@@ -442,332 +531,259 @@
             </a>
 
         </div>
+        </details>
+
 
         <h2 class="section-header" id="press">In the Press</h2>
-        <p class="media-description">Newspaper and online articles I have written or been quoted in.</p>
+        <p class="media-description">Newspaper and online articles I have written or been quoted in. Each entry says which: an op-ed I wrote, or a journalist&#x27;s article that quotes, cites or interviews me.</p>
 
-        <div class="media-item">
-            <div class="media-outlet">Fortune &middot; June 2026</div>
-            <div class="media-title">How Long Until Asia&#x27;s Oil Flows Return to Normal?</div>
-            <p class="media-description">After the US–Iran peace deal: flows could recover quickly if the ceasefire holds, but prices and war-risk insurance are likely to stay elevated for longer.</p>
-            <a href="https://fortune.com/2026/06/19/us-iran-peace-deal-how-long-oil-flows-prices-back-to-normal/?oil123" target="_blank" class="media-link">Read article →</a>
+        <div class="media-row">
+            <div class="row-meta">Fortune &middot; June 2026<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://fortune.com/2026/06/19/us-iran-peace-deal-how-long-oil-flows-prices-back-to-normal/?oil123" target="_blank">How Long Until Asia&#x27;s Oil Flows Return to Normal?</a><span class="row-desc">After the US–Iran peace deal: flows could recover quickly if the ceasefire holds, but prices and war-risk insurance are likely to stay elevated for longer.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">Fortune &middot; May 2026</div>
-            <div class="media-title">Why Asia Is Most Exposed to the Iran Oil Shock</div>
-            <p class="media-description">Most Asian economies, apart from Malaysia and Indonesia, are large, industrialised oil importers, which leaves the region most exposed to the second wave of energy shocks.</p>
-            <a href="https://fortune.com/2026/05/12/iran-war-asia-oil-shortage-brent-price-market-reaction/?oil123" target="_blank" class="media-link">Read article →</a>
+        <div class="media-row">
+            <div class="row-meta">Fortune &middot; May 2026<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://fortune.com/2026/05/12/iran-war-asia-oil-shortage-brent-price-market-reaction/?oil123" target="_blank">Why Asia Is Most Exposed to the Iran Oil Shock</a><span class="row-desc">Most Asian economies, apart from Malaysia and Indonesia, are large, industrialised oil importers, which leaves the region most exposed to the second wave of energy shocks.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">Sina Finance &middot; March 2026</div>
-            <div class="media-title">Oil Prices, Inflation and Europe&#x27;s Energy Choices</div>
-            <p class="media-description">With inflation expectations still high, a renewed fuel-price shock passing through transport costs would make inflation harder for central banks to control. (In Chinese.)</p>
-            <a href="https://finance.sina.com.cn/tob/2026-03-13/doc-inhqvams1143632.shtml" target="_blank" class="media-link">Read article →</a>
+        <div class="media-row">
+            <div class="row-meta">Sina Finance &middot; March 2026<span class="row-type">Cited</span></div>
+            <div class="row-body"><a class="row-title" href="https://finance.sina.com.cn/tob/2026-03-13/doc-inhqvams1143632.shtml" target="_blank">Oil Prices, Inflation and Europe&#x27;s Energy Choices</a><span class="row-desc">With inflation expectations still high, a renewed fuel-price shock passing through transport costs would make inflation harder for central banks to control. (In Chinese.)</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">Maeil Business Newspaper &middot; September 2025</div>
-            <div class="media-title">US Tariffs and South Korea (Op-Ed)</div>
-            <p class="media-description">Op-ed written ahead of the World Knowledge Forum in Seoul. (In Korean.)</p>
-            <a href="https://www.mk.co.kr/news/business/11410061" target="_blank" class="media-link">Read article →</a>
+        <div class="media-row">
+            <div class="row-meta">Maeil Business Newspaper &middot; September 2025<span class="row-type">Op-ed by Pushan Dutt</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.mk.co.kr/news/business/11410061" target="_blank">US Tariffs and South Korea</a><span class="row-desc">Op-ed written ahead of the World Knowledge Forum in Seoul. (In Korean.)</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">South China Morning Post &middot; August 2025</div>
-            <div class="media-title">Trump&#x27;s 50% Tariff and US–India Mistrust</div>
-            <p class="media-description">What the 50% US tariff means for India's economy, and whether New Delhi can afford to stop importing Russian oil.</p>
-            <a href="https://www.scmp.com/week-asia/economics/article/3321146/trumps-50-tariff-sows-total-mistrust-between-us-india" target="_blank" class="media-link">Read article →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Newsweek &middot; July 2025</div>
-            <div class="media-title">Trump&#x27;s Deadlines for Putin</div>
-            <p class="media-description">Given Trump's earlier pledge to end the war within 24 hours, his new deadlines for Russia are “not only fungible but also highly unreliable.”</p>
-            <a href="https://www.newsweek.com/russia-ukraine-trump-putin-deadline-2104463" target="_blank" class="media-link">Read article →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">South China Morning Post &middot; April 2025</div>
-            <div class="media-title">India&#x27;s Opening in the US–China Trade War</div>
-            <p class="media-description">India should focus on simpler, labour-intensive manufacturing rather than iPhones and semiconductors, since it lacks the scale to replace China in complex supply chains.</p>
-            <a href="https://www.scmp.com/week-asia/economics/article/3307105/us-tariff-threats-open-door-make-india-moment" target="_blank" class="media-link">Read article →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">The Business Times &middot; April 2025</div>
-            <div class="media-title">Trump&#x27;s Tariffs and Singapore&#x27;s Growth Outlook</div>
-            <p class="media-description">A 10% tariff on its own would hit Singapore's exports only mildly; a global trade war is the bigger risk for an economy with a trade-to-GDP ratio of 300%.</p>
-            <a href="https://www.businesstimes.com.sg/singapore/singapore-government-economists-may-cut-growth-forecasts-trumps-tariffs-bite" target="_blank" class="media-link">Read article →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Lianhe Zaobao &middot; April 2025</div>
-            <div class="media-title">Reciprocal Tariffs That Are Not Reciprocal</div>
-            <p class="media-description">The scale and breadth of the tariffs are unprecedented in 80 years, and many are far higher than what trading partners charge the US. (In Chinese.)</p>
-            <a href="https://www.zaobao.com.sg/realtime/world/story20250403-6110112" target="_blank" class="media-link">Read article →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">South China Morning Post &middot; March 2025</div>
-            <div class="media-title">Can India and China Unite Against US Tariffs?</div>
-            <p class="media-description">India has a supply problem China can solve, and China a demand problem India can solve, but border disputes and a shared drive for self-sufficiency stand in the way.</p>
-            <a href="https://www.scmp.com/week-asia/politics/article/3302127/india-and-china-urged-unite-against-us-tariffs-amid-growing-trade-tensions" target="_blank" class="media-link">Read article →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Lianhe Zaobao &middot; March 2025</div>
-            <div class="media-title">Trump&#x27;s Address to Congress</div>
-            <p class="media-description">Trump's aim is not broad domestic support but a firm grip on the Republican Party and his base. (In Chinese.)</p>
-            <a href="https://www.zaobao.com.sg/news/world/story20250305-5971629" target="_blank" class="media-link">Read article →</a>
-        </div>
-        <h2 class="section-header">Television</h2>
-
-        <div class="media-item">
-            <div class="media-outlet">Bloomberg</div>
-            <div class="media-title">Modi Touts India as Trusted Partner as Supply Chains 'Weaponized'</div>
-            <p class="media-description">Commentary on Insight with Haslinda Amin right after Prime Minister Modi's address at the Bloomberg New Economy Forum in New Delhi.</p>
-            <a href="https://www.youtube.com/watch?v=de4ym8oqmqo" target="_blank" class="media-link">Watch Video →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Al Jazeera</div>
-            <div class="media-title">Interview</div>
-            <p class="media-description">The costs of AI infrastructure, data centres in space, and whether the enormous investment will generate a commensurate return. (October 2026; no public recording currently available.)</p>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Bloomberg</div>
-            <div class="media-title">Can Singapore's Road to Riches Be Replicated Today?</div>
-            <p class="media-description">A long conversation with Haslinda Amin on Emerging, spanning the natural resource curse, institutions, AI and geopolitics.</p>
-            <a href="https://www.bloomberg.com/news/videos/2026-09-10/can-singapore-s-model-be-replicated-today-video" target="_blank" class="media-link">Watch Video →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">CNA &middot; Money Talks</div>
-            <div class="media-title">How Will the Iran War Drive Up Your Daily Expenses?</div>
-            <p class="media-description">How the war in Iran and disruption in the Strait of Hormuz feed through to Singapore households: petrol, electricity tariffs and, eventually, food prices.</p>
-            <a href="https://www.youtube.com/watch?v=Hs9wxQP63jw" target="_blank" class="media-link">Watch Video →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Bloomberg</div>
-            <div class="media-title">Why Investors Need To Be Cautious Despite Trump's Optimism</div>
-            <p class="media-description">Analysis of Iran's long conflict horizon, nuclear incentives, and how oil and commodity spikes feed inflation, instability and geopolitical risk.</p>
-            <a href="https://www.youtube.com/watch?v=JYKn-y58wUE&t=1578s" target="_blank" class="media-link">Watch Video →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Bloomberg</div>
-            <div class="media-title">Modi Hails China Ties As The US Escalates India Criticism</div>
-            <p class="media-description">Discussion on India-China relations as US escalates criticism. Analysis of why China and India are natural partners in the evolving geopolitical landscape, and how a new world order is unfolding as the AI race meets geopolitics.</p>
-            <a href="https://www.youtube.com/watch?v=OrAvvdyv9e0&t=693s" target="_blank" class="media-link">Watch Video →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Bloomberg</div>
-            <div class="media-title">India Is Turning Trump's Trade Pressure Into Opportunity</div>
-            <p class="media-description">As U.S.-EU tensions reshape global alliances, India faces both risks and rewards. Discussion on why India's protectionist past is giving way to a rush of new trade deals with Europe, the U.K., and beyond. From tariffs and technology transfers to manufacturing reforms.</p>
-            <a href="https://www.youtube.com/watch?v=FeG3he0CyrQ" target="_blank" class="media-link">Watch Video →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Bloomberg</div>
-            <div class="media-title">Souring US Ties Push India Closer to China</div>
-            <p class="media-description">Indian PM Modi welcomed improved ties with China as US Treasury Secretary escalated criticism of India over purchases of Russian oil. Discussion on the reshaping of geopolitical relations.</p>
-            <a href="https://www.bloomberg.com/news/videos/2025-08-20/souring-us-ties-push-india-closer-to-china-video" target="_blank" class="media-link">Watch Video →</a>
-        </div>
-
-        <div class="media-item">
-            <div class="media-outlet">Bloomberg</div>
-            <div class="media-title">INSEAD's Dutt on Singapore's Economic Future</div>
-            <p class="media-description">Analysis of Singapore's economy as PM Lee Hsien Loong hands over to Deputy Lawrence Wong.</p>
-            <a href="https://www.bloomberg.com/news/videos/2024-05-15/insead-s-dutt-on-singapore-s-economic-future-video" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">South China Morning Post &middot; August 2025<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.scmp.com/week-asia/economics/article/3321146/trumps-50-tariff-sows-total-mistrust-between-us-india" target="_blank">Trump&#x27;s 50% Tariff and US–India Mistrust</a><span class="row-desc">What the 50% US tariff means for India's economy, and whether New Delhi can afford to stop importing Russian oil.</span></div>
         </div>
 
         <details class="media-archive">
-            <summary>Earlier CNBC appearances on the US&ndash;China trade war (2017&ndash;2019)</summary>
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">Two Ways US-China Trade War Could End</div>
-            <p class="media-description">Analysis of potential resolutions to escalating trade tensions.</p>
-            <a href="https://www.cnbc.com/video/2019/10/10/two-ways-the-us-china-trade-war-could-come-to-an-end.html" target="_blank" class="media-link">Watch Video →</a>
+            <summary>Show 7 more</summary>
+        <div class="media-row">
+            <div class="row-meta">Newsweek &middot; July 2025<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.newsweek.com/russia-ukraine-trump-putin-deadline-2104463" target="_blank">Trump&#x27;s Deadlines for Putin</a><span class="row-desc">Given Trump's earlier pledge to end the war within 24 hours, his new deadlines for Russia are “not only fungible but also highly unreliable.”</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">Don't Worry 'At All' About Trump's Tweets</div>
-            <p class="media-description">Trump may be trying to extract concessions through escalatory threats.</p>
-            <a href="https://www.cnbc.com/video/2019/05/06/dont-worry-at-all-about-trumps-tweets-says-professor.html" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">The Japan Times &middot; July 2025<span class="row-type">Interviewed</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.japantimes.co.jp/commentary/2025/07/22/world/scale-is-the-key-to-success/" target="_blank">The Race for Scale in New Technologies</a><span class="row-desc">A Japan Times commentary on economies of scale and the geopolitical race to build scale in new technologies, for which I was interviewed.</span></div>
+        </div>
+        <div class="media-row">
+            <div class="row-meta">South China Morning Post &middot; April 2025<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.scmp.com/week-asia/economics/article/3307105/us-tariff-threats-open-door-make-india-moment" target="_blank">India&#x27;s Opening in the US–China Trade War</a><span class="row-desc">India should focus on simpler, labour-intensive manufacturing rather than iPhones and semiconductors, since it lacks the scale to replace China in complex supply chains.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">Predicting Minor Concessions from the Chinese</div>
-            <p class="media-description">Discussion on China's likely negotiation strategy with the US.</p>
-            <a href="https://www.cnbc.com/video/2019/02/25/predicting-minor-concessions-from-the-chinese-analyst.html" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">The Business Times &middot; April 2025<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.businesstimes.com.sg/singapore/singapore-government-economists-may-cut-growth-forecasts-trumps-tariffs-bite" target="_blank">Trump&#x27;s Tariffs and Singapore&#x27;s Growth Outlook</a><span class="row-desc">A 10% tariff on its own would hit Singapore's exports only mildly; a global trade war is the bigger risk for an economy with a trade-to-GDP ratio of 300%.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">China Could Give Some 'Minor Concessions' in Trade Talks</div>
-            <p class="media-description">It is realistic to expect China to give minor concessions on technology transfer, IP or market access.</p>
-            <a href="https://www.cnbc.com/video/2019/01/06/china-could-give-some-minor-concessions-in-trade-talks-prof.html" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">Lianhe Zaobao &middot; April 2025<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.zaobao.com.sg/realtime/world/story20250403-6110112" target="_blank">Reciprocal Tariffs That Are Not Reciprocal</a><span class="row-desc">The scale and breadth of the tariffs are unprecedented in 80 years, and many are far higher than what trading partners charge the US. (In Chinese.)</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">Hope Something Productive Comes Out of G-20</div>
-            <p class="media-description">Best we can hope for is US and China negotiate in good faith.</p>
-            <a href="https://www.cnbc.com/video/2018/11/30/hope-something-productive-comes-out-of-g-20-analyst.html" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">South China Morning Post &middot; March 2025<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.scmp.com/week-asia/politics/article/3302127/india-and-china-urged-unite-against-us-tariffs-amid-growing-trade-tensions" target="_blank">Can India and China Unite Against US Tariffs?</a><span class="row-desc">India has a supply problem China can solve, and China a demand problem India can solve, but border disputes and a shared drive for self-sufficiency stand in the way.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">"Trump is Just Making it Up as He Goes"</div>
-            <p class="media-description">Analysis of unpredictability in US trade policy approach.</p>
-            <a href="https://www.cnbc.com/video/2018/05/31/trump-is-just-making-it-up-as-it-goes-on-policy-professor.html" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">Lianhe Zaobao &middot; March 2025<span class="row-type">Quoted</span></div>
+            <div class="row-body"><a class="row-title" href="https://www.zaobao.com.sg/news/world/story20250305-5971629" target="_blank">Trump&#x27;s Address to Congress</a><span class="row-desc">Trump's aim is not broad domestic support but a firm grip on the Republican Party and his base. (In Chinese.)</span></div>
+        </div>
+        </details>
+        <h2 class="section-header" id="tv">Television</h2>
+
+        <div class="media-row">
+            <div class="row-meta">Bloomberg</div>
+            <div class="row-body"><a class="row-title" href="https://www.youtube.com/watch?v=de4ym8oqmqo" target="_blank">Modi Touts India as Trusted Partner as Supply Chains 'Weaponized'</a><span class="row-desc">Commentary on Insight with Haslinda Amin right after Prime Minister Modi's address at the Bloomberg New Economy Forum in New Delhi.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">China Could Make Marginal Concessions on Trade</div>
-            <p class="media-description">Discussion on China's trade negotiation strategy.</p>
-            <a href="https://www.cnbc.com/video/2018/05/17/china-could-make-marginal-concessions-on-trade-to-the-us-professor.html" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">Al Jazeera</div>
+            <div class="row-body"><span class="row-title">Interview</span><span class="row-desc">The costs of AI infrastructure, data centres in space, and whether the enormous investment will generate a commensurate return. (October 2026; no public recording currently available.)</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNBC</div>
-            <div class="media-title">Trump Gave 'One of the Biggest Gifts to China'</div>
-            <p class="media-description">By backing out of TPP, Trump backed out on engaging in geopolitics in the region.</p>
-            <a href="https://www.cnbc.com/video/2017/05/21/trump-gave-one-of-the-biggest-gifts-to-china.html" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">Bloomberg</div>
+            <div class="row-body"><a class="row-title" href="https://www.bloomberg.com/news/videos/2026-09-10/can-singapore-s-model-be-replicated-today-video" target="_blank">Can Singapore's Road to Riches Be Replicated Today?</a><span class="row-desc">A long conversation with Haslinda Amin on Emerging, spanning the natural resource curse, institutions, AI and geopolitics.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">CNA &middot; Money Talks</div>
+            <div class="row-body"><a class="row-title" href="https://www.youtube.com/watch?v=Hs9wxQP63jw" target="_blank">How Will the Iran War Drive Up Your Daily Expenses?</a><span class="row-desc">How the war in Iran and disruption in the Strait of Hormuz feed through to Singapore households: petrol, electricity tariffs and, eventually, food prices.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">Bloomberg</div>
+            <div class="row-body"><a class="row-title" href="https://www.youtube.com/watch?v=JYKn-y58wUE&t=1578s" target="_blank">Why Investors Need To Be Cautious Despite Trump's Optimism</a><span class="row-desc">Analysis of Iran's long conflict horizon, nuclear incentives, and how oil and commodity spikes feed inflation, instability and geopolitical risk.</span></div>
+        </div>
+
+        <details class="media-archive">
+            <summary>Show 4 more</summary>
+        <div class="media-row">
+            <div class="row-meta">Bloomberg</div>
+            <div class="row-body"><a class="row-title" href="https://www.youtube.com/watch?v=OrAvvdyv9e0&t=693s" target="_blank">Modi Hails China Ties As The US Escalates India Criticism</a><span class="row-desc">Discussion on India-China relations as US escalates criticism. Analysis of why China and India are natural partners in the evolving geopolitical landscape, and how a new world order is unfolding as the AI race meets geopolitics.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">Bloomberg</div>
+            <div class="row-body"><a class="row-title" href="https://www.youtube.com/watch?v=FeG3he0CyrQ" target="_blank">India Is Turning Trump's Trade Pressure Into Opportunity</a><span class="row-desc">As U.S.-EU tensions reshape global alliances, India faces both risks and rewards. Discussion on why India's protectionist past is giving way to a rush of new trade deals with Europe, the U.K., and beyond. From tariffs and technology transfers to manufacturing reforms.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">Bloomberg</div>
+            <div class="row-body"><a class="row-title" href="https://www.bloomberg.com/news/videos/2025-08-20/souring-us-ties-push-india-closer-to-china-video" target="_blank">Souring US Ties Push India Closer to China</a><span class="row-desc">Indian PM Modi welcomed improved ties with China as US Treasury Secretary escalated criticism of India over purchases of Russian oil. Discussion on the reshaping of geopolitical relations.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">Bloomberg</div>
+            <div class="row-body"><a class="row-title" href="https://www.bloomberg.com/news/videos/2024-05-15/insead-s-dutt-on-singapore-s-economic-future-video" target="_blank">INSEAD's Dutt on Singapore's Economic Future</a><span class="row-desc">Analysis of Singapore's economy as PM Lee Hsien Loong hands over to Deputy Lawrence Wong.</span></div>
         </div>
         </details>
 
-        <h2 class="section-header">Radio</h2>
-
-        <div class="media-item">
-            <div class="media-outlet">Money FM 89.3</div>
-            <div class="media-title">The Big Story: US Proposes New Tariffs on 14 Trading Partners, Including Singapore</div>
-            <p class="media-description">What the proposed Section 301 tariffs mean for global trade, supply chains and Singapore's trade relationship with the US.</p>
-            <a href="https://omny.fm/shows/moneyfm-evening-show/the-big-story-us-proposes-new-tariffs-on-14-trading-partners-including-singapore-whats-at-stake" target="_blank" class="media-link">Listen →</a>
+        <details class="media-archive">
+            <summary>Earlier CNBC appearances on the US&ndash;China trade war (2017&ndash;2019)</summary>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2019/10/10/two-ways-the-us-china-trade-war-could-come-to-an-end.html" target="_blank">Two Ways US-China Trade War Could End</a><span class="row-desc">Analysis of potential resolutions to escalating trade tensions.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">Money FM 89.3</div>
-            <div class="media-title">Viewpoint: &ldquo;A Glorified Photo Opportunity&rdquo; &mdash; Trump-Xi-Putin and Singapore</div>
-            <p class="media-description">Cutting through the summit spin at APEC in Shenzhen: chip curbs, the US-China trade truce, and why small states may have more power to shape the rules than they think.</p>
-            <a href="https://omny.fm/shows/moneyfm-afternoon-show/viewpoint-a-glorified-photo-opportunity-trump-xi-putin-and-singapore" target="_blank" class="media-link">Listen →</a>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2019/05/06/dont-worry-at-all-about-trumps-tweets-says-professor.html" target="_blank">Don't Worry 'At All' About Trump's Tweets</a><span class="row-desc">Trump may be trying to extract concessions through escalatory threats.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">Money FM 89.3</div>
-            <div class="media-title">Viewpoint: Is the Global Order Shifting?</div>
-            <p class="media-description">Discussion on Venezuela, US transactional foreign policy, and implications for Asia.</p>
-            <a href="https://omny.fm/shows/moneyfm-afternoon-show/industry-insight-venezuela-and-the-bigger-picture-for-asia" target="_blank" class="media-link">Listen →</a>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2019/02/25/predicting-minor-concessions-from-the-chinese-analyst.html" target="_blank">Predicting Minor Concessions from the Chinese</a><span class="row-desc">Discussion on China's likely negotiation strategy with the US.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">CNA938</div>
-            <div class="media-title">From War to Wallet: How the Iran War Is Impacting Prices in Singapore</div>
-            <p class="media-description">How the Iran war is feeding through to prices in Singapore.</p>
-            <a href="https://www.channelnewsasia.com/listen/cna938-rewind/war-wallet-how-iran-war-impacting-prices-in-singapore-6012616" target="_blank" class="media-link">Listen →</a>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2019/01/06/china-could-give-some-minor-concessions-in-trade-talks-prof.html" target="_blank">China Could Give Some 'Minor Concessions' in Trade Talks</a><span class="row-desc">It is realistic to expect China to give minor concessions on technology transfer, IP or market access.</span></div>
         </div>
 
-        <h2 class="section-header">Op-Eds & Commentary</h2>
-
-        <div class="media-item">
-            <div class="media-outlet">The Conversation</div>
-            <div class="media-title">The Long Road: Singapore as a Case Study</div>
-            <p class="media-description">Singapore's spike in coronavirus cases shows the road to recovery will be a bumpy ride.</p>
-            <a href="https://theconversation.com/singapores-spike-in-coronavirus-cases-shows-the-road-to-recovery-will-be-a-bumpy-ride-136994" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2018/11/30/hope-something-productive-comes-out-of-g-20-analyst.html" target="_blank">Hope Something Productive Comes Out of G-20</a><span class="row-desc">Best we can hope for is US and China negotiate in good faith.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">The Conversation</div>
-            <div class="media-title">Economic Effects of Coronavirus Lockdowns</div>
-            <p class="media-description">Economic effects are staggering, but health recovery must be prioritized.</p>
-            <a href="https://theconversation.com/economic-effects-of-coronavirus-lockdowns-are-staggering-but-health-recovery-must-be-prioritised-135341" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2018/05/31/trump-is-just-making-it-up-as-it-goes-on-policy-professor.html" target="_blank">"Trump is Just Making it Up as He Goes"</a><span class="row-desc">Analysis of unpredictability in US trade policy approach.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">The Conversation</div>
-            <div class="media-title">Japan-South Korea Dispute Threatens Global Supply Chain</div>
-            <p class="media-description">How a century-old dispute threatens the global supply of smartphones.</p>
-            <a href="https://theconversation.com/how-a-century-old-dispute-between-japan-and-south-korea-threatens-the-global-supply-of-smartphones-122502" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2018/05/17/china-could-make-marginal-concessions-on-trade-to-the-us-professor.html" target="_blank">China Could Make Marginal Concessions on Trade</a><span class="row-desc">Discussion on China's trade negotiation strategy.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">The Conversation</div>
-            <div class="media-title">The Unproductive Shareholder vs. Stakeholder Debate</div>
-            <p class="media-description">The rise, fall and rise again of businesses serving more than just their shareholders.</p>
-            <a href="https://theconversation.com/the-rise-fall-and-rise-again-of-businesses-serving-more-than-just-their-shareholders-124618" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">CNBC</div>
+            <div class="row-body"><a class="row-title" href="https://www.cnbc.com/video/2017/05/21/trump-gave-one-of-the-biggest-gifts-to-china.html" target="_blank">Trump Gave 'One of the Biggest Gifts to China'</a><span class="row-desc">By backing out of TPP, Trump backed out on engaging in geopolitics in the region.</span></div>
+        </div>
+        </details>
+
+        <h2 class="section-header" id="radio">Radio</h2>
+
+        <div class="media-row">
+            <div class="row-meta">Money FM 89.3</div>
+            <div class="row-body"><a class="row-title" href="https://omny.fm/shows/moneyfm-evening-show/the-big-story-us-proposes-new-tariffs-on-14-trading-partners-including-singapore-whats-at-stake" target="_blank">The Big Story: US Proposes New Tariffs on 14 Trading Partners, Including Singapore</a><span class="row-desc">What the proposed Section 301 tariffs mean for global trade, supply chains and Singapore's trade relationship with the US.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">VOX</div>
-            <div class="media-title">Does the WTO Matter?</div>
-            <p class="media-description">WTO boosts trade by reducing uncertainty. Membership raises the range of goods that members export by 42%.</p>
-            <a href="http://voxeu.org/article/does-wto-matter" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">Money FM 89.3</div>
+            <div class="row-body"><a class="row-title" href="https://omny.fm/shows/moneyfm-afternoon-show/viewpoint-a-glorified-photo-opportunity-trump-xi-putin-and-singapore" target="_blank">Viewpoint: &ldquo;A Glorified Photo Opportunity&rdquo; &mdash; Trump-Xi-Putin and Singapore</a><span class="row-desc">Cutting through the summit spin at APEC in Shenzhen: chip curbs, the US-China trade truce, and why small states may have more power to shape the rules than they think.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">VOX</div>
-            <div class="media-title">When Corruption Boosts Trade</div>
-            <p class="media-description">When tariffs exceed 25%, the pro-trade effects of corruption may dominate.</p>
-            <a href="http://voxeu.org/article/when-corruption-boosts-trade" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">Money FM 89.3</div>
+            <div class="row-body"><a class="row-title" href="https://omny.fm/shows/moneyfm-afternoon-show/industry-insight-venezuela-and-the-bigger-picture-for-asia" target="_blank">Viewpoint: Is the Global Order Shifting?</a><span class="row-desc">Discussion on Venezuela, US transactional foreign policy, and implications for Asia.</span></div>
         </div>
 
-        <h2 class="section-header">Video & Interviews</h2>
-
-        <div class="media-item">
-            <div class="media-outlet">INSEAD Webinar</div>
-            <div class="media-title">Navigating a World in Transition: Why Asia Matters Now</div>
-            <p class="media-description">9 November 2026</p>
+        <div class="media-row">
+            <div class="row-meta">CNA938</div>
+            <div class="row-body"><a class="row-title" href="https://www.channelnewsasia.com/listen/cna938-rewind/war-wallet-how-iran-war-impacting-prices-in-singapore-6012616" target="_blank">From War to Wallet: How the Iran War Is Impacting Prices in Singapore</a><span class="row-desc">How the Iran war is feeding through to prices in Singapore.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">YouTube / ASEAN Connect</div>
-            <div class="media-title">ASEAN Connect Keynote Address 2017</div>
-            <p class="media-description">The next 50 years for ASEAN.</p>
-            <a href="https://www.youtube.com/watch?v=aCZSs-ZYW0Y" target="_blank" class="media-link">Watch Video →</a>
+        <h2 class="section-header" id="oped">Op-Eds & Commentary</h2>
+
+        <div class="media-row">
+            <div class="row-meta">The Conversation</div>
+            <div class="row-body"><a class="row-title" href="https://theconversation.com/singapores-spike-in-coronavirus-cases-shows-the-road-to-recovery-will-be-a-bumpy-ride-136994" target="_blank">The Long Road: Singapore as a Case Study</a><span class="row-desc">Singapore's spike in coronavirus cases shows the road to recovery will be a bumpy ride.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">YouTube / Channel News Asia</div>
-            <div class="media-title">ASEAN Challenges Q&A Session</div>
-            <p class="media-description">What can countries in ASEAN learn from Singapore?</p>
-            <a href="http://youtu.be/x0R9au_0Lvk" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">The Conversation</div>
+            <div class="row-body"><a class="row-title" href="https://theconversation.com/economic-effects-of-coronavirus-lockdowns-are-staggering-but-health-recovery-must-be-prioritised-135341" target="_blank">Economic Effects of Coronavirus Lockdowns</a><span class="row-desc">Economic effects are staggering, but health recovery must be prioritized.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">INSEAD Knowledge</div>
-            <div class="media-title">Doha Still The Way to Go</div>
-            <p class="media-description">In the absence of Doha agreement, Asia has embarked on a noodle bowl of trade arrangements.</p>
-            <a href="https://www.youtube.com/watch?v=R3YLak3vnBY" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">The Conversation</div>
+            <div class="row-body"><a class="row-title" href="https://theconversation.com/how-a-century-old-dispute-between-japan-and-south-korea-threatens-the-global-supply-of-smartphones-122502" target="_blank">Japan-South Korea Dispute Threatens Global Supply Chain</a><span class="row-desc">How a century-old dispute threatens the global supply of smartphones.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">YouTube</div>
-            <div class="media-title">Marketing in a Downturn - Interview</div>
-            <p class="media-description">In a crisis, pricing is a matter of life and death.</p>
-            <a href="https://youtu.be/QwaQkgkN6TQ" target="_blank" class="media-link">Watch Video →</a>
+        <div class="media-row">
+            <div class="row-meta">The Conversation</div>
+            <div class="row-body"><a class="row-title" href="https://theconversation.com/the-rise-fall-and-rise-again-of-businesses-serving-more-than-just-their-shareholders-124618" target="_blank">The Unproductive Shareholder vs. Stakeholder Debate</a><span class="row-desc">The rise, fall and rise again of businesses serving more than just their shareholders.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">Faculti</div>
-            <div class="media-title">WTO vs. Regional Trade Agreements</div>
-            <p class="media-description">The WTO has a bigger impact on bilateral trade in the long-run compared to regional trade agreements.</p>
-            <a href="https://faculti.net/wto-matters-strongly-time-unevenly-across-space/" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">VOX</div>
+            <div class="row-body"><a class="row-title" href="http://voxeu.org/article/does-wto-matter" target="_blank">Does the WTO Matter?</a><span class="row-desc">WTO boosts trade by reducing uncertainty. Membership raises the range of goods that members export by 42%.</span></div>
         </div>
 
-        <div class="media-item">
-            <div class="media-outlet">Faculti</div>
-            <div class="media-title">Democracy and Policy Stability</div>
-            <p class="media-description">What is democracy good for? The unending debate on democracy vs. dictatorship.</p>
-            <a href="https://faculti.net/democracy-policy-stability/" target="_blank" class="media-link">Read more →</a>
+        <div class="media-row">
+            <div class="row-meta">VOX</div>
+            <div class="row-body"><a class="row-title" href="http://voxeu.org/article/when-corruption-boosts-trade" target="_blank">When Corruption Boosts Trade</a><span class="row-desc">When tariffs exceed 25%, the pro-trade effects of corruption may dominate.</span></div>
         </div>
+
+        <h2 class="section-header" id="video">Video & Interviews</h2>
+
+        <div class="media-row">
+            <div class="row-meta">INSEAD Webinar</div>
+            <div class="row-body"><span class="row-title">Navigating a World in Transition: Why Asia Matters Now</span><span class="row-desc">9 November 2026</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">YouTube / ASEAN Connect</div>
+            <div class="row-body"><a class="row-title" href="https://www.youtube.com/watch?v=aCZSs-ZYW0Y" target="_blank">ASEAN Connect Keynote Address 2017</a><span class="row-desc">The next 50 years for ASEAN.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">YouTube / Channel News Asia</div>
+            <div class="row-body"><a class="row-title" href="http://youtu.be/x0R9au_0Lvk" target="_blank">ASEAN Challenges Q&A Session</a><span class="row-desc">What can countries in ASEAN learn from Singapore?</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">INSEAD Knowledge</div>
+            <div class="row-body"><a class="row-title" href="https://www.youtube.com/watch?v=R3YLak3vnBY" target="_blank">Doha Still The Way to Go</a><span class="row-desc">In the absence of Doha agreement, Asia has embarked on a noodle bowl of trade arrangements.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">YouTube</div>
+            <div class="row-body"><a class="row-title" href="https://youtu.be/QwaQkgkN6TQ" target="_blank">Marketing in a Downturn - Interview</a><span class="row-desc">In a crisis, pricing is a matter of life and death.</span></div>
+        </div>
+
+        <details class="media-archive">
+            <summary>Show 2 more</summary>
+        <div class="media-row">
+            <div class="row-meta">Faculti</div>
+            <div class="row-body"><a class="row-title" href="https://faculti.net/wto-matters-strongly-time-unevenly-across-space/" target="_blank">WTO vs. Regional Trade Agreements</a><span class="row-desc">The WTO has a bigger impact on bilateral trade in the long-run compared to regional trade agreements.</span></div>
+        </div>
+
+        <div class="media-row">
+            <div class="row-meta">Faculti</div>
+            <div class="row-body"><a class="row-title" href="https://faculti.net/democracy-policy-stability/" target="_blank">Democracy and Policy Stability</a><span class="row-desc">What is democracy good for? The unending debate on democracy vs. dictatorship.</span></div>
+        </div>
+        </details>
 
     </div>
 </main>
